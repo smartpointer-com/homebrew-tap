@@ -3,18 +3,18 @@
 class Wealthdb < Formula
   desc "Household finances from every bank and broker, in one local database"
   homepage "https://github.com/smartpointer-com/wealthdb"
-  url "https://github.com/smartpointer-com/wealthdb/archive/refs/tags/v0.10.5.tar.gz"
-  sha256 "c7217cfcec27fae4fac835659a5feea4c4ed3b8fef234a8457b5b9bd34e3558c"
+  url "https://github.com/smartpointer-com/wealthdb/archive/refs/tags/v0.11.0.tar.gz"
+  sha256 "7edf7df5dec71b5ebd46b00903fb43e6e4725e6a78d8532e08473e9e5d183959"
   license "MIT"
 
   bottle do
-    root_url "https://github.com/smartpointer-com/wealthdb/releases/download/v0.10.5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe: "d0b8bdddf3ffffc870b5d735049998a26ee455f75b33fbf5cbbcd9d3f77a8191"
+    root_url "https://github.com/smartpointer-com/wealthdb/releases/download/v0.11.0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe: "434fb708dad49e562373281a8accec6ba1f1547d957f4fe0e9ae2fff4e3113c1"
   end
 
   resource "images" do
-    url "https://github.com/smartpointer-com/wealthdb/releases/download/v0.10.5/images.lock"
-    sha256 "65ef45ec2e9f55c884c33d697d669728ef6a0e335d03bc68f2bed4bff6e0922c"
+    url "https://github.com/smartpointer-com/wealthdb/releases/download/v0.11.0/images.lock"
+    sha256 "c817b8630a0fde5e33c2710966f5e66a55ce23e798b62172deda5e21c551c0e4"
   end
 
   depends_on "go" => :build
@@ -44,7 +44,9 @@ class Wealthdb < Formula
     <<~EOS
       To set up wealthdb, run:
         wealthdb config
-      It asks a few questions, and names the next command at each step.
+      It asks a few questions, then collects the data of your banks.
+      From then on, one command does the rest and fetches what is new:
+        wealthdb refresh
 
       Most collectors that sign in to a bank run in a container. The
       first one asks before it installs what that needs:
